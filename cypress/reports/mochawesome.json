@@ -1,0 +1,491 @@
+{
+  "stats": {
+    "suites": 7,
+    "tests": 9,
+    "passes": 9,
+    "pending": 0,
+    "failures": 0,
+    "testsRegistered": 9,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false,
+    "start": "2026-08-08T05:11:48.515Z",
+    "end": "2026-08-08T05:12:10.902Z",
+    "duration": 22387
+  },
+  "results": [
+    {
+      "uuid": "0f6bc956-3bd3-404f-a0da-036669095c09",
+      "title": "",
+      "fullFile": "cypress/e2e/auth/login-fixture.cy.js",
+      "file": "cypress/e2e/auth/login-fixture.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "98f98340-88c4-4b94-97ee-a1f97bb3f341",
+          "title": "Login Flow with Fixture",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "logs in using fixture data",
+              "fullTitle": "Login Flow with Fixture logs in using fixture data",
+              "timedOut": null,
+              "duration": 1211,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.fixture('user').then(user => {\n  cy.visit('/login');\n  cy.get('#email').type(user.email);\n  cy.get('#password').type(user.password);\n  cy.get('button[type=\"submit\"]').click();\n  cy.url().should('include', '/dashboard');\n});",
+              "err": {},
+              "uuid": "e55917a9-acfe-496a-9746-33b9d838c8e6",
+              "parentUUID": "98f98340-88c4-4b94-97ee-a1f97bb3f341",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "e55917a9-acfe-496a-9746-33b9d838c8e6"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1211,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "c901d980-dac3-4c6e-a742-b8684d29aa63",
+      "title": "",
+      "fullFile": "cypress/e2e/auth/login.cy.js",
+      "file": "cypress/e2e/auth/login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "8c7a11ad-1869-4561-a8ab-51d511cc2a75",
+          "title": "Login Flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "logs in using custom command",
+              "fullTitle": "Login Flow logs in using custom command",
+              "timedOut": null,
+              "duration": 1164,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.login();\ncy.url().should('include', '/dashboard');",
+              "err": {},
+              "uuid": "d318db78-450b-46ce-b9e4-2bd145cee434",
+              "parentUUID": "8c7a11ad-1869-4561-a8ab-51d511cc2a75",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "d318db78-450b-46ce-b9e4-2bd145cee434"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1164,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "f5584258-4cd6-40a0-8898-2779605531d7",
+      "title": "",
+      "fullFile": "cypress/e2e/auth/session-login.cy.js",
+      "file": "cypress/e2e/auth/session-login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2048bd5a-e04b-4de7-931c-33ff51520b31",
+          "title": "Login with cy.session()",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "accesses the dashboard with session cache",
+              "fullTitle": "Login with cy.session() accesses the dashboard with session cache",
+              "timedOut": null,
+              "duration": 1376,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Cypress restores the session automatically here\ncy.visit('/dashboard');\ncy.contains('Product Dashboard');",
+              "err": {},
+              "uuid": "f311356d-7294-4479-8c40-451ff1120108",
+              "parentUUID": "2048bd5a-e04b-4de7-931c-33ff51520b31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "navigates to Add Product page using session",
+              "fullTitle": "Login with cy.session() navigates to Add Product page using session",
+              "timedOut": null,
+              "duration": 139,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/add-product');\ncy.contains('Add New Product');",
+              "err": {},
+              "uuid": "6e1f3ef8-92db-4ec0-ab0c-d412cb8619b4",
+              "parentUUID": "2048bd5a-e04b-4de7-931c-33ff51520b31",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f311356d-7294-4479-8c40-451ff1120108",
+            "6e1f3ef8-92db-4ec0-ab0c-d412cb8619b4"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1515,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "3794688a-c690-4405-805d-a2586ad31384",
+      "title": "",
+      "fullFile": "cypress/e2e/dashboard/dashboard-flaky.cy.js",
+      "file": "cypress/e2e/dashboard/dashboard-flaky.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "cfd72fdb-3764-440a-90bf-57c0733c8234",
+          "title": "Flaky Dashboard Test",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "waits correctly for product data to load",
+              "fullTitle": "Flaky Dashboard Test waits correctly for product data to load",
+              "timedOut": null,
+              "duration": 1399,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/dashboard');\n// Wait for the container and then assert\ncy.get('.products-list').should('contain', 'Notebook');",
+              "err": {},
+              "uuid": "a0af0623-8743-474b-8717-a42db45ac10e",
+              "parentUUID": "cfd72fdb-3764-440a-90bf-57c0733c8234",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a0af0623-8743-474b-8717-a42db45ac10e"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1399,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "21724164-8f1e-4c19-99b7-227ec598774f",
+      "title": "",
+      "fullFile": "cypress/e2e/dashboard/dashboard-intercept.cy.js",
+      "file": "cypress/e2e/dashboard/dashboard-intercept.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6403af26-0f2d-481c-a3ad-1c4f0769fbda",
+          "title": "Dashboard with Network Interception",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "spies on the products API request",
+              "fullTitle": "Dashboard with Network Interception spies on the products API request",
+              "timedOut": null,
+              "duration": 1274,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Spy (no stub): the request fires and passes through to the network.\ncy.intercept('GET', '/api/products').as('getProducts');\ncy.login();\ncy.visit('/dashboard');\n// Prove the request actually fired and received a response.\ncy.wait('@getProducts').then(interception => {\n  expect(interception.response).to.exist;\n});\n// The page still renders real products via the fallback path.\ncy.get('.products-list').should('contain', 'Coffee Beans');",
+              "err": {},
+              "uuid": "309060ce-c7d3-4ce1-8f68-47ead9d5c8ae",
+              "parentUUID": "6403af26-0f2d-481c-a3ad-1c4f0769fbda",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "renders stubbed products instead of real data",
+              "fullTitle": "Dashboard with Network Interception renders stubbed products instead of real data",
+              "timedOut": null,
+              "duration": 823,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Stub: the API response is replaced with fixture data, proving the UI\n// is driven by whatever the intercept returns.\ncy.intercept('GET', '/api/products', {\n  fixture: 'products.json'\n}).as('getProducts');\ncy.login();\ncy.visit('/dashboard');\ncy.wait('@getProducts');\n// Stubbed data appears...\ncy.get('.products-list').should('contain', 'Stubbed Headphones');\n// ...and real mock data does not.\ncy.get('.products-list').should('not.contain', 'Coffee Beans');",
+              "err": {},
+              "uuid": "f1297d39-94ef-4c8e-9573-3da40bd10f87",
+              "parentUUID": "6403af26-0f2d-481c-a3ad-1c4f0769fbda",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "309060ce-c7d3-4ce1-8f68-47ead9d5c8ae",
+            "f1297d39-94ef-4c8e-9573-3da40bd10f87"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2097,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "094e2806-281d-4804-af89-0d876f4286eb",
+      "title": "",
+      "fullFile": "cypress/e2e/dashboard/product.cy.js",
+      "file": "cypress/e2e/dashboard/product.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "6ceec7bf-ecf9-4ea0-bee3-d2790f30890b",
+          "title": "Product Flow",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "adds a product and sees it on the dashboard",
+              "fullTitle": "Product Flow adds a product and sees it on the dashboard",
+              "timedOut": null,
+              "duration": 2747,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const productName = `Cypress Mug ${Date.now()}`;\ncy.addProduct({\n  name: productName,\n  price: '$12.99',\n  category: 'Drinkware'\n});\ncy.url().should('include', '/dashboard');\n// The added product must actually appear in the list, not just redirect.\ncy.get('.products-list').should('contain', productName);\ncy.get('.products-list').should('contain', '$12.99');",
+              "err": {},
+              "uuid": "a8ee7810-3978-4f6b-a2a7-4c8c0707f60c",
+              "parentUUID": "6ceec7bf-ecf9-4ea0-bee3-d2790f30890b",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "a8ee7810-3978-4f6b-a2a7-4c8c0707f60c"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 2747,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    },
+    {
+      "uuid": "1b5c573c-4562-4c70-a403-9c3c32008e60",
+      "title": "",
+      "fullFile": "cypress/e2e/auth/login-env.cy.js",
+      "file": "cypress/e2e/auth/login-env.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "e422a0b5-0cd1-442a-ae9b-a3b10c0e568d",
+          "title": "Login with Environment Variables",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "logs in using env vars",
+              "fullTitle": "Login with Environment Variables logs in using env vars",
+              "timedOut": null,
+              "duration": 1128,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/login');\ncy.get('#email').type(Cypress.env('testEmail'));\ncy.get('#password').type(Cypress.env('testPassword'));\ncy.get('button[type=\"submit\"]').click();\ncy.url().should('include', '/dashboard');",
+              "err": {},
+              "uuid": "64e6f651-2d16-476b-8954-0ac41a2bd14f",
+              "parentUUID": "e422a0b5-0cd1-442a-ae9b-a3b10c0e568d",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "64e6f651-2d16-476b-8954-0ac41a2bd14f"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1128,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

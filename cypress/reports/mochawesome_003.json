@@ -1,0 +1,124 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 2,
+    "passes": 2,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-08-08T05:11:57.551Z",
+    "end": "2026-08-08T05:11:59.112Z",
+    "duration": 1561,
+    "testsRegistered": 2,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "f5584258-4cd6-40a0-8898-2779605531d7",
+      "title": "",
+      "fullFile": "cypress/e2e/auth/session-login.cy.js",
+      "file": "cypress/e2e/auth/session-login.cy.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "2048bd5a-e04b-4de7-931c-33ff51520b31",
+          "title": "Login with cy.session()",
+          "fullFile": "",
+          "file": "",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "accesses the dashboard with session cache",
+              "fullTitle": "Login with cy.session() accesses the dashboard with session cache",
+              "timedOut": null,
+              "duration": 1376,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "// Cypress restores the session automatically here\ncy.visit('/dashboard');\ncy.contains('Product Dashboard');",
+              "err": {},
+              "uuid": "f311356d-7294-4479-8c40-451ff1120108",
+              "parentUUID": "2048bd5a-e04b-4de7-931c-33ff51520b31",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "navigates to Add Product page using session",
+              "fullTitle": "Login with cy.session() navigates to Add Product page using session",
+              "timedOut": null,
+              "duration": 139,
+              "state": "passed",
+              "speed": "fast",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "cy.visit('/add-product');\ncy.contains('Add New Product');",
+              "err": {},
+              "uuid": "6e1f3ef8-92db-4ec0-ab0c-d412cb8619b4",
+              "parentUUID": "2048bd5a-e04b-4de7-931c-33ff51520b31",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "f311356d-7294-4479-8c40-451ff1120108",
+            "6e1f3ef8-92db-4ec0-ab0c-d412cb8619b4"
+          ],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 1515,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "7.2.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": false,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.3"
+    },
+    "marge": {
+      "options": {
+        "reportDir": "cypress/reports",
+        "overwrite": false,
+        "html": false,
+        "json": true
+      },
+      "version": "6.2.0"
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[
+  { "id": 99, "name": "Stubbed Headphones", "price": "$89.00", "category": "Electronics" },
+  { "id": 98, "name": "Laser Pointer", "price": "$12.00", "category": "Office" },
+  { "id": 97, "name": "Leather Journal", "price": "$24.50", "category": "Stationery" }
+]
