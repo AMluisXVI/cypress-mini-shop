@@ -24,19 +24,27 @@ jobs:
       - name: Remove old committed report JSONs
         run: rm -f cypress/reports/*.json
 
-      - name: Run Cypress (starts the app first)
-        uses: cypress-io/github-action@v6
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start the app and wait until it answers
         env:
           BROWSER: none
-        with:
-          start: npm start
-          # 127.0.0.1 instead of localhost: on Node 18+ localhost can resolve to IPv6 (::1)
-          wait-on: http://127.0.0.1:3000
-          wait-on-timeout: 180
+        run: |
+          npm start > app.log 2>&1 &
+          npx --yes wait-on@8 --timeout 180000 http-get://127.0.0.1:3000
+
+      - name: Run Cypress
+        run: npx cypress run
 
       - name: Build Mochawesome HTML report
         if: always()
-        run: npm run report:merge && npm run report:html
+        run: |
+          if ls cypress/reports/*.json >/dev/null 2>&1; then
+            npm run report:merge && npm run report:html
+          else
+            echo "No Cypress reports to merge"
+          fi
 
       - name: Upload report and screenshots
         if: always()
@@ -47,4 +55,5 @@ jobs:
             mochawesome-report/
             cypress/screenshots/
             cypress/videos/
+            app.log
           if-no-files-found: ignore
