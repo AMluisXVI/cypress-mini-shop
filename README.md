@@ -1,4 +1,39 @@
-# Cypress Mini Shop
+# Cypress Mini Shop: E2E testing with Cypress
+
+[![Cypress E2E](https://github.com/AMluisXVI/cypress-mini-shop/actions/workflows/cypress.yml/badge.svg)](https://github.com/AMluisXVI/cypress-mini-shop/actions/workflows/cypress.yml)
+![Cypress](https://img.shields.io/badge/Cypress-14-69D3A7?style=flat-square&logo=cypress&logoColor=black)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![Mochawesome](https://img.shields.io/badge/report-Mochawesome-8D6748?style=flat-square)
+
+## 🧪 Test suite (what this repo demonstrates)
+
+End-to-end tests written with **Cypress** against a small React shop dashboard (the app under test lives in `src/`).
+Last recorded run: **9/9 tests passed** ([Mochawesome report](mochawesome-report/mochawesome.html)).
+
+| Spec | What it covers | Cypress techniques |
+|---|---|---|
+| `auth/login.cy.js` | Login through a reusable custom command | `Cypress.Commands.add` (`cy.login()`) |
+| `auth/login-fixture.cy.js` | Login driven by fixture data | `cy.fixture` (data-driven) |
+| `auth/login-env.cy.js` | Credentials read from config instead of hardcoded | `Cypress.env()` |
+| `auth/session-login.cy.js` | Login cached across tests | `cy.session`, custom `cy.login()` command |
+| `dashboard/dashboard-intercept.cy.js` | Products API spied and stubbed | `cy.intercept` (spy + stub with fixture), `cy.wait('@alias')` |
+| `dashboard/dashboard-flaky.cy.js` | Fixing a flaky test caused by async loading | retry-able assertions instead of fixed waits |
+| `dashboard/product.cy.js` | Adding a product end to end | custom `cy.addProduct()` command |
+
+### Run the tests
+
+```bash
+npm ci
+npm start              # app on http://localhost:3000
+npm run test:all       # in another terminal, headless run
+npm run test:report    # run + merged Mochawesome HTML report
+```
+
+In CI (`.github/workflows/cypress.yml`) GitHub Actions starts the app, runs every spec on each push and pull request, and uploads the HTML report and screenshots as an artifact.
+
+---
+
+## About the app under test
 
 A simple React e-commerce dashboard application built for Cypress testing course demonstrations. This app simulates a basic online shop management system with authentication, product listing, and product creation features.
 
