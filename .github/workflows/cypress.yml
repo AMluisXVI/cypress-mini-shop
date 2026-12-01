@@ -18,8 +18,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
+
+      - name: Remove old committed report JSONs
+        run: rm -f cypress/reports/*.json
 
       - name: Run Cypress (starts the app first)
         uses: cypress-io/github-action@v6
@@ -27,7 +30,8 @@ jobs:
           BROWSER: none
         with:
           start: npm start
-          wait-on: http://localhost:3000
+          # 127.0.0.1 instead of localhost: on Node 18+ localhost can resolve to IPv6 (::1)
+          wait-on: http://127.0.0.1:3000
           wait-on-timeout: 180
 
       - name: Build Mochawesome HTML report
