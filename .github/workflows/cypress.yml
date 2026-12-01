@@ -1,0 +1,59 @@
+name: Cypress E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Remove old committed report JSONs
+        run: rm -f cypress/reports/*.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Start the app and wait until it answers
+        env:
+          BROWSER: none
+        run: |
+          npm start > app.log 2>&1 &
+          npx --yes wait-on@8 --timeout 180000 http-get://127.0.0.1:3000
+
+      - name: Run Cypress
+        run: npx cypress run
+
+      - name: Build Mochawesome HTML report
+        if: always()
+        run: |
+          if ls cypress/reports/*.json >/dev/null 2>&1; then
+            npm run report:merge && npm run report:html
+          else
+            echo "No Cypress reports to merge"
+          fi
+
+      - name: Upload report and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-report
+          path: |
+            mochawesome-report/
+            cypress/screenshots/
+            cypress/videos/
+            app.log
+          if-no-files-found: ignore
