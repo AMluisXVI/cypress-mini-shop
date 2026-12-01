@@ -1,11 +1,14 @@
-# Cypress Mini Shop: E2E testing with Cypress
+<div align="center">
 
-[![Cypress E2E](https://github.com/AMluisXVI/cypress-mini-shop/actions/workflows/cypress.yml/badge.svg)](https://github.com/AMluisXVI/cypress-mini-shop/actions/workflows/cypress.yml)
-![Cypress](https://img.shields.io/badge/Cypress-14-69D3A7?style=flat-square&logo=cypress&logoColor=black)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-![Mochawesome](https://img.shields.io/badge/report-Mochawesome-8D6748?style=flat-square)
+<img src=".github/readme/header.svg" width="100%" alt="Cypress Mini Shop: E2E testing with Cypress"/>
 
-## 🧪 Test suite (what this repo demonstrates)
+[![Cypress E2E](https://github.com/AMluisXVI/cypress-mini-shop/actions/workflows/cypress.yml/badge.svg)](https://github.com/AMluisXVI/cypress-mini-shop/actions/workflows/cypress.yml) ![Cypress](https://img.shields.io/badge/Cypress-14-69D3A7?style=flat-square&logo=cypress&logoColor=69D3A7&labelColor=000000) ![JavaScript](https://img.shields.io/badge/JavaScript-000000?style=flat-square&logo=javascript&logoColor=F7DF1E) ![Mochawesome](https://img.shields.io/badge/report-Mochawesome-8D6748?style=flat-square&labelColor=000000)
+
+</div>
+
+<a id="-test-suite-what-this-repo-demonstrates"></a>
+<img src=".github/readme/s01.svg" width="100%" alt="Test suite (what this repo demonstrates)"/>
+
 
 End-to-end tests written with **Cypress** against a small React shop dashboard (the app under test lives in `src/`).
 Last recorded run: **9/9 tests passed** ([Mochawesome report](mochawesome-report/mochawesome.html)).
@@ -175,3 +178,16 @@ This app is specifically designed to demonstrate various Cypress testing concept
 - Navigation includes proper loading and disabled states
 
 </details>
+
+<br>
+
+<div align="center">
+
+<a href="https://github.com/AMluisXVI"><img src="https://img.shields.io/badge/MORE_PROJECTS-000000?style=flat-square&logo=github&logoColor=e6edf3"/></a>
+<a href="https://amluisxvi.github.io"><img src="https://img.shields.io/badge/PORTFOLIO-000000?style=flat-square&logo=googlechrome&logoColor=ffb86c"/></a>
+<a href="https://www.linkedin.com/in/amluis16/"><img src="https://img.shields.io/badge/LINKEDIN-000000?style=flat-square&logo=linkedin&logoColor=58a6ff"/></a>
+
+<br><br>
+<img src=".github/readme/footer.svg" width="100%"/>
+
+</div>
