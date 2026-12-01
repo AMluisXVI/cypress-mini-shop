@@ -31,13 +31,34 @@ npm run test:report    # run + merged Mochawesome HTML report
 
 In CI (`.github/workflows/cypress.yml`) GitHub Actions starts the app, runs every spec on each push and pull request, and uploads the HTML report and screenshots as an artifact.
 
+### Test project structure
+
+```
+├── .github/workflows/cypress.yml   # CI: start the app, run all specs, upload report
+├── cypress.config.js
+├── cypress/
+│   ├── e2e/auth/                   # login specs (command, fixture, env, session)
+│   ├── e2e/dashboard/              # intercept, flaky-test fix, add product
+│   ├── fixtures/                   # user and product test data
+│   └── support/commands.js         # cy.login(), cy.addProduct()
+├── mochawesome-report/             # last HTML report
+└── Entrega_Proyecto_1_Cypress_Mini_Shop.pdf   # project write-up (Spanish)
+```
+
+### 🇪🇸 En resumen
+
+Pruebas end to end con **Cypress** sobre una pequeña tienda en React (la app está en `src/`). La última ejecución pasó **9 de 9 pruebas**.
+Cubre login con comandos propios, datos desde fixtures y variables de entorno, sesión cacheada con `cy.session`, peticiones espiadas y simuladas con `cy.intercept`,
+la corrección de una prueba inestable y el alta de un producto de principio a fin. GitHub Actions levanta la app y ejecuta todas las pruebas en cada push y pull request.
+
 ---
 
-## About the app under test
+<details>
+<summary><b>About the app under test</b> (React shop used as the test target)</summary>
 
 A simple React e-commerce dashboard application built for Cypress testing course demonstrations. This app simulates a basic online shop management system with authentication, product listing, and product creation features.
 
-## 🚀 Features
+### 🚀 Features
 
 - **Authentication System**: Login with demo credentials
 - **Product Dashboard**: View existing products with loading simulation
@@ -45,12 +66,12 @@ A simple React e-commerce dashboard application built for Cypress testing course
 - **Protected Routes**: Route protection based on authentication status
 - **Responsive Design**: Clean, simple UI optimized for testing
 
-## 📋 Demo Credentials
+### 📋 Demo Credentials
 
 - **Email**: `admin@test.com`
 - **Password**: `admin123`
 
-## 🛠️ Installation & Setup
+### 🛠️ Installation & Setup
 
 1. **Install Dependencies**
    ```bash
@@ -68,7 +89,7 @@ A simple React e-commerce dashboard application built for Cypress testing course
    - Open [http://localhost:3000](http://localhost:3000) in your browser
    - You'll be redirected to the login page if not authenticated
 
-## 📁 Project Structure
+### 📁 Project Structure
 
 ```
 cypress-mini-shop/
@@ -89,14 +110,14 @@ cypress-mini-shop/
 └── README.md
 ```
 
-## 🌐 Available Routes
+### 🌐 Available Routes
 
 - `/login` - Authentication page (public)
 - `/dashboard` - Product listing (protected)
 - `/add-product` - Add new product form (protected)
 - `/` - Redirects to dashboard if authenticated, login if not
 
-## ⚙️ App Functionality
+### ⚙️ App Functionality
 
 ### Authentication Flow
 - Login form validates against hardcoded credentials
@@ -117,7 +138,7 @@ cypress-mini-shop/
 - Success message and automatic redirect to dashboard
 - Cancel button to return to dashboard
 
-## 🧪 Perfect for Cypress Testing
+### 🧪 Perfect for Cypress Testing
 
 This app is specifically designed to demonstrate various Cypress testing concepts:
 
@@ -129,7 +150,7 @@ This app is specifically designed to demonstrate various Cypress testing concept
 - **Error handling** (invalid login)
 - **Dynamic content** rendering
 
-## 🔧 Technical Details
+### 🔧 Technical Details
 
 - **React 18+** with functional components and hooks
 - **React Router DOM v6** for client-side routing
@@ -138,14 +159,14 @@ This app is specifically designed to demonstrate various Cypress testing concept
 - **Inline styles** and CSS classes for simple styling
 - **No external dependencies** beyond React ecosystem
 
-## 🚀 Available Scripts
+### 🚀 Available Scripts
 
 - `npm start` / `npm run dev` - Start development server
 - `npm run build` - Build for production
 - `npm test` - Run tests
 - `npm run eject` - Eject from Create React App
 
-## 📝 Notes for Testing
+### 📝 Notes for Testing
 
 - Authentication persists across browser sessions until logout
 - Product data is static and resets on page refresh
@@ -153,8 +174,4 @@ This app is specifically designed to demonstrate various Cypress testing concept
 - Forms include proper validation and error states
 - Navigation includes proper loading and disabled states
 
----
-
-**Ready for Cypress integration!** 🎯
-
-This app provides a realistic foundation for learning Cypress testing patterns including fixtures, intercepts, custom commands, and session management. 
+</details>
